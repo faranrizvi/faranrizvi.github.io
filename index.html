@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faran Rizvi | 5G radio hardware, test automation and applied AI</title>
+<meta name="description" content="Faran Rizvi is a hardware developer in Ottawa who builds and tests 5G radios, and writes the software that does the testing.">
+<link rel="canonical" href="https://faranrizvi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faran Rizvi | 5G radio hardware, test automation and applied AI">
+<meta property="og:description" content="Faran Rizvi is a hardware developer in Ottawa who builds and tests 5G radios, and writes the software that does the testing.">
+<meta property="og:url" content="https://faranrizvi.github.io/">
+<meta property="og:image" content="https://faranrizvi.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2039b8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band">
+  <header class="wrap top">
+    <a class="name" href="./">Faran Rizvi</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#work">Work</a></li>
+        <li><a href="./#wins">Wins</a></li>
+        <li><a href="./#about">About</a></li>
+        <li><a href="./#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="wrap open">
+    <div>
+      <h1>I build and test 5G radios, and the software that does the testing.</h1>
+      <p class="lede">I'm a hardware developer in Ottawa. At Dell I built and tested 5G radios for private and defense networks, and wrote the automation that cut our validation time by about 70 percent. In 2025 my team won Dell's FP5G hackathon. I'm now finishing a mathematics degree at Carleton.</p>
+      <div class="reach">
+        <a href="mailto:faranr45@gmail.com">Email me</a>
+        <a href="https://www.linkedin.com/in/faran-rizvi">LinkedIn</a>
+        <a href="https://github.com/faranrizvi">GitHub</a>
+      </div>
+    </div>
+    <img class="photo tall" src="photos/faran-rizvi.jpg" width="880" height="1100" alt="Faran Rizvi in a blazer and open white collar, arms crossed.">
+  </div>
+  <section class="wrap sim" aria-labelledby="sim-h">
+    <div class="sim-head">
+      <p><strong id="sim-h">What happens when a radio loses its timing signal?</strong> Its clock drifts. I trained a small neural network to predict the drift and cancel it.</p>
+      <button class="btn" type="button">Cut the signal now</button>
+    </div>
+    <div class="plot" role="img" aria-label="Simulation: after the timing signal is lost, the uncorrected clock drifts steadily away while the corrected clock stays within the allowed error.">
+      <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <rect class="okband" x="0" y="60" width="1000" height="20"/>
+        <path class="cut"/><path class="loose"/><path class="held"/>
+      </svg>
+      <span class="l-band">Allowed error</span>
+      <span class="l-cut" hidden>Signal lost</span>
+    </div>
+    <ul class="key">
+      <li><i></i>Clock with my correction</li>
+      <li><i class="k2"></i>Clock without it</li>
+      <li>This is a simulation. <a href="ptp-holdover/">See the real results</a></li>
+    </ul>
+  </section>
+  <div class="slots" aria-hidden="true"></div>
+</div>
+<main id="main">
+<section id="work" class="wrap">
+  <h2>Three things I built</h2>
+  <article class="project">
+    <div>
+      <h3>RU-Auto-Test</h3>
+      <p>Checking that a 5G radio worked used to take several weeks of manual testing. I designed and built a Python framework of about 200,000 lines that does it in one click, with hundreds of functional, performance and conformance tests.</p>
+      <p class="more"><a href="ru-auto-test/">Read about RU-Auto-Test</a></p>
+    </div>
+    <figure class="vis">
+      <dl class="bars">
+        <div><dt><span>Before</span><span>Several weeks, by hand</span></dt><dd></dd></div>
+        <div><dt><span>After</span><span>One click</span></dt><dd class="after"></dd></div>
+      </dl>
+      <figcaption>Total validation time fell by about 70 percent.</figcaption>
+    </figure>
+  </article>
+  <article class="project">
+    <div>
+      <h3>PRISM</h3>
+      <p>Adding a feature to a radio means coordinating hardware, FPGA, software and performance work. I built a group of AI agents, one for each area, that propose new radio features, add them and test them on their own.</p>
+      <p class="more"><a href="prism/">Read about PRISM</a></p>
+    </div>
+    <figure class="vis">
+      <svg class="agents" viewBox="0 0 480 300" role="img" aria-label="Four agents, for hardware, FPGA, software and performance, each connected to the other three by two-way arrows.">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+        <path d="M178 45H302"/><path d="M178 255H302"/><path d="M89 84V216"/><path d="M391 84V216"/><path d="M160 84 320 216"/><path d="M320 84 160 216"/>
+        <rect x="4" y="8" width="170" height="72" rx="6"/><rect x="306" y="8" width="170" height="72" rx="6"/>
+        <rect x="4" y="220" width="170" height="72" rx="6"/><rect x="306" y="220" width="170" height="72" rx="6"/>
+        <text x="89" y="51">Hardware</text><text x="391" y="51">FPGA</text><text x="89" y="263">Software</text><text x="391" y="263">Performance</text>
+      </svg>
+      <figcaption>Each agent runs in its own sandboxed container. They pass tasks and replies to each other.</figcaption>
+    </figure>
+  </article>
+  <article class="project">
+    <div>
+      <h3>PTP holdover predictor</h3>
+      <p>5G radios take very precise time from the network. When that signal drops, this neural network runs on the radio itself and corrects the clock 16 times a second. In my tests the clock stayed stable for five hours. The previous method drifted out after about ten minutes.</p>
+      <p class="more"><a href="ptp-holdover/">Read about the predictor</a></p>
+    </div>
+    <figure class="vis">
+      <div class="hist" role="img" aria-label="Histogram of 936 model runs. Most took 24 to 28 milliseconds, the slowest took 48.6, and the limit is 62.5."></div>
+      <figcaption>Time per prediction in milliseconds, measured on the radio's processor over 936 runs. Every run finished inside the limit.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="wrap pair">
+  <div>
+    <h3>The radio that sent only zeros</h3>
+    <p>A radio's uplink was returning nothing but zeros. Working with the FPGA and software teams, I traced it to the two ends of the link using different transmit and receive schedules. They disagreed about whose turn it was.</p>
+  </div>
+  <div>
+    <h3>In progress: prompt injection in email</h3>
+    <p>I'm working on a detector for emails that try to hijack an AI assistant reading the mailbox. It grew out of a spam filter I built in 2019. No results to share yet.</p>
+  </div>
+</section>
+
+<section id="wins" class="wrap">
+  <h2>Wins</h2>
+  <div class="win">
+    <div class="duo">
+      <img class="photo" src="photos/hackathon-award.jpg" width="1400" height="960" loading="lazy" alt="Glass star trophy beside a Dell plaque reading FP5G Hackathon 2025, Overall Winner, Team Kairos.">
+      <img class="photo" src="photos/hackathon-certificate.jpg" width="1400" height="933" loading="lazy" alt="Dell Technologies certificate naming Faran Rizvi a general winner of the FP5G Hackathon 2025, as part of team Kairos.">
+    </div>
+    <h3>Overall winner, Dell FP5G Hackathon 2025</h3>
+    <p>Won with team Kairos, against teams from several countries.</p>
+  </div>
+  <div class="duo">
+    <div class="win">
+      <img class="photo full" src="photos/team-medals.jpg" width="1400" height="1050" loading="lazy" alt="Six teammates standing in a row, each wearing a gold medal.">
+      <h3>Winner, Dell volleyball</h3>
+      <p>With the team and our medals.</p>
+    </div>
+    <ul class="awards">
+      <li>
+        <h3>Medal of Distinction, Fermat Mathematics Contest</h3>
+        <p>University of Waterloo, 2018. Top 25 in Canada.</p>
+      </li>
+      <li>
+        <h3>Award of Merit, highest graduating mark</h3>
+        <p>Robert Bateman High School, 2018.</p>
+      </li>
+      <li>
+        <h3>Putnam Competition participant</h3>
+        <p>The William Lowell Putnam Mathematical Competition.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div>
+    <h2>About me</h2>
+    <p>I spent nearly five years at Dell, including a 16-month co-op, working on 5G radios from the FPGA up to the full system. I was the youngest senior developer at Dell Ottawa.</p>
+    <p>I started a mathematics degree at Carleton in 2025 and expect to finish in spring 2027. My interest in the subject goes beyond the coursework.</p>
+    <p>Away from work I play volleyball and table tennis. I speak English and French.</p>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>Experience</h2>
+  <ol class="jobs">
+    <li>
+      <p class="when">May 2023 – Nov 2026</p>
+      <div>
+        <h3>Senior Hardware Developer, Dell Technologies</h3>
+        <p class="quiet">Ottawa. 5G radios for private and defense networks.</p>
+        <ul class="dots">
+          <li>Built RU-Auto-Test and PRISM.</li>
+          <li>Led radio testing from the FPGA to the full system, including 3GPP, ETSI, Japanese-standard and EMC testing.</li>
+          <li>Traced uplink and random-access (PRACH) faults across hardware, FPGA and software.</li>
+          <li>Measured transmitter quality and receiver performance. Measured sensitivity came within 1 dB of the calculated value at a 5 percent block error rate.</li>
+          <li>Mentored junior and senior engineers.</li>
+        </ul>
+      </div>
+    </li>
+    <li>
+      <p class="when">May 2021 – Aug 2022</p>
+      <div>
+        <h3>Hardware Engineer (Co&#8209;op), Dell Technologies</h3>
+        <p class="quiet">Ottawa. 16 months.</p>
+      </div>
+    </li>
+    <li>
+      <p class="when">June – Aug 2019</p>
+      <div>
+        <h3>Engineering Intern, ABB</h3>
+        <p class="quiet">Brampton.</p>
+        <ul class="dots">
+          <li>Digitized and organized more than 1,000 historical transformer designs, improving retrieval efficiency by 23 percent.</li>
+          <li>Modelled transformer parts in Pro/E and AutoCAD.</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="sub">Education</h3>
+  <ol class="jobs">
+    <li>
+      <p class="when">Sept 2025 – spring 2027 (expected)</p>
+      <div><h3>B.Sc. Mathematics, Carleton University</h3><p class="quiet">In progress.</p></div>
+    </li>
+    <li>
+      <p class="when">Earlier</p>
+      <div><h3>Studies in Electrical and Computer Engineering, University of Toronto</h3><p class="quiet">Degree not completed.</p></div>
+    </li>
+  </ol>
+
+  <h3 class="sub">Skills</h3>
+  <dl class="skills">
+    <div><dt>5G and radio</dt><dd>5G NR, Open RAN, radio and distributed unit bring-up, TDD, PRACH, IQ analysis, PTP timing, EVM, sensitivity, noise figure, unwanted emissions</dd></div>
+    <div><dt>Test and automation</dt><dd>Python, Robot Framework, pytest, REST and gRPC APIs, CI pipelines, Git; Keysight PXA, VXG, VXT and DU emulators, Rohde &amp; Schwarz FSW</dd></div>
+    <div><dt>AI and machine learning</dt><dd>LLM agents, retrieval (RAG), LSTM models, PyTorch, ONNX Runtime on embedded devices</dd></div>
+    <div><dt>Software and systems</dt><dd>Python, C, C++, SQL, MATLAB, Verilog, Linux, Yocto, containers</dd></div>
+  </dl>
+</section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to new roles, remote or hybrid in Ottawa, and I would relocate for the right one.</p>
+    <a class="mail" href="mailto:faranr45@gmail.com">faranr45@gmail.com</a>
+    <div class="reach">
+      <a href="https://www.linkedin.com/in/faran-rizvi">LinkedIn</a>
+      <a href="https://github.com/faranrizvi">GitHub</a>
+    </div>
+    <p class="fine">The striped bar near the top of each page is a 5G slot pattern: three slots down, one to switch over, one up.</p>
+  </div>
+</footer>
+</body>
+</html>

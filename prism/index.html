@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM | Faran Rizvi</title>
+<meta name="description" content="AI agents that propose, add and test new radio features on their own.">
+<link rel="canonical" href="https://faranrizvi.github.io/prism/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PRISM | Faran Rizvi">
+<meta property="og:description" content="AI agents that propose, add and test new radio features on their own.">
+<meta property="og:url" content="https://faranrizvi.github.io/prism/">
+<meta property="og:image" content="https://faranrizvi.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2039b8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band">
+  <header class="wrap top">
+    <a class="name" href="../">Faran Rizvi</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#wins">Wins</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="wrap case-title">
+    <h1>PRISM</h1>
+    <p>AI agents that propose, add and test new radio features on their own.</p>
+  </div>
+  <div class="slots" aria-hidden="true"></div>
+</div>
+<main id="main">
+<div class="wrap"><div class="case">
+<section>
+  <h2>The problem</h2>
+  <p>Adding one feature to a radio touches hardware, FPGA, software and performance. Each area depends on the others, so the work has to be coordinated.</p>
+</section>
+<section>
+  <h2>What I did</h2>
+  <p>I built a system with one AI agent for each area. Each agent runs in its own sandboxed container. They send tasks to each other and reply with results.</p>
+  <figure class="vis">
+      <svg class="agents" viewBox="0 0 480 300" role="img" aria-label="Four agents, for hardware, FPGA, software and performance, each connected to the other three by two-way arrows.">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+        <path d="M178 45H302"/><path d="M178 255H302"/><path d="M89 84V216"/><path d="M391 84V216"/><path d="M160 84 320 216"/><path d="M320 84 160 216"/>
+        <rect x="4" y="8" width="170" height="72" rx="6"/><rect x="306" y="8" width="170" height="72" rx="6"/>
+        <rect x="4" y="220" width="170" height="72" rx="6"/><rect x="306" y="220" width="170" height="72" rx="6"/>
+        <text x="89" y="51">Hardware</text><text x="391" y="51">FPGA</text><text x="89" y="263">Software</text><text x="391" y="263">Performance</text>
+      </svg>
+      <figcaption>A simplified view of the four agents, drawn for this page.</figcaption>
+  </figure>
+</section>
+<section>
+  <h2>The result</h2>
+  <p>A working system that goes from a feature idea to a validated feature with no human in the loop.</p>
+</section>
+<section>
+  <h2>Built with</h2>
+  <p>nanobot agents, agent-to-agent (A2A) messaging, containers, and the open model Qwen3.8-Flash-Next.</p>
+  <p class="quiet">PRISM stands for Per-Repo Integration Solution Model. The code belongs to Dell and is not public.</p>
+</section>
+<nav class="next" aria-label="Projects"><a href="../#work">All projects</a><a href="../ptp-holdover/">Next: PTP holdover predictor</a></nav>
+</div></div>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to new roles, remote or hybrid in Ottawa, and I would relocate for the right one.</p>
+    <a class="mail" href="mailto:faranr45@gmail.com">faranr45@gmail.com</a>
+    <div class="reach">
+      <a href="https://www.linkedin.com/in/faran-rizvi">LinkedIn</a>
+      <a href="https://github.com/faranrizvi">GitHub</a>
+    </div>
+    <p class="fine">The striped bar near the top of each page is a 5G slot pattern: three slots down, one to switch over, one up.</p>
+  </div>
+</footer>
+</body>
+</html>

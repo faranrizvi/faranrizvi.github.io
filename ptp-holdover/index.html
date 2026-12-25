@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTP holdover predictor | Faran Rizvi</title>
+<meta name="description" content="A small neural network that keeps a radio's clock accurate when it loses its timing signal.">
+<link rel="canonical" href="https://faranrizvi.github.io/ptp-holdover/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PTP holdover predictor | Faran Rizvi">
+<meta property="og:description" content="A small neural network that keeps a radio's clock accurate when it loses its timing signal.">
+<meta property="og:url" content="https://faranrizvi.github.io/ptp-holdover/">
+<meta property="og:image" content="https://faranrizvi.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2039b8">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band">
+  <header class="wrap top">
+    <a class="name" href="../">Faran Rizvi</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#wins">Wins</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="wrap case-title">
+    <h1>PTP holdover predictor</h1>
+    <p>A small neural network that keeps a radio's clock accurate when it loses its timing signal.</p>
+  </div>
+  <div class="slots" aria-hidden="true"></div>
+</div>
+<main id="main">
+<div class="wrap"><div class="case">
+<section>
+  <h2>The problem</h2>
+  <p>5G radios need very precise time, and they get it from the network through a protocol called PTP. When that signal drops, the radio's clock starts to drift.</p>
+</section>
+<section>
+  <h2>What I did</h2>
+  <p>I trained an LSTM, a small neural network for sequences, on the clock's recent history so it could predict the drift. Then I ran it on the radio's own ARM processor, where it corrects the clock 16 times a second.</p>
+  <ol class="steps">
+    <li>Read the clock's control value every 64 ms.</li>
+    <li>Take the last 21 readings and turn them into 20 changes.</li>
+    <li>Scale the changes and predict the next one with the LSTM.</li>
+    <li>Convert the prediction back and write the corrected value.</li>
+  </ol>
+</section>
+<section>
+  <h2>The result</h2>
+  <p>In my tests the corrected clock stayed stable for five hours. The previous method drifted out after about ten minutes.</p>
+  <p>Each prediction has to finish within 62.5 ms. Over 936 runs on the device, the slowest took 48.6 ms.</p>
+  <figure class="vis">
+      <div class="hist" role="img" aria-label="Histogram of 936 model runs. Most took 24 to 28 milliseconds, the slowest took 48.6, and the limit is 62.5."></div>
+      <figcaption>Time per prediction in milliseconds, measured on the radio's processor over 936 runs. Every run finished inside the limit.</figcaption>
+  </figure>
+  <table>
+    <caption>Time per prediction on the device, 936 runs</caption>
+    <tbody>
+    <tr><th scope="row">Median</th><td>26.4 ms</td></tr>
+    <tr><th scope="row">Mean</th><td>27.4 ms</td></tr>
+    <tr><th scope="row">95th percentile</th><td>34.1 ms</td></tr>
+    <tr><th scope="row">99th percentile</th><td>40.2 ms</td></tr>
+    <tr><th scope="row">Slowest</th><td>48.6 ms</td></tr>
+    <tr><th scope="row">Limit</th><td>62.5 ms</td></tr>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Built with</h2>
+  <p>PyTorch, ONNX Runtime, C++, Python, Yocto and embedded ARM Linux.</p>
+  <p><a href="https://github.com/faranrizvi/ptp-holdover-lstm">See the code on GitHub</a></p>
+</section>
+<nav class="next" aria-label="Projects"><a href="../#work">All projects</a><a href="../ru-auto-test/">Next: RU-Auto-Test</a></nav>
+</div></div>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm open to new roles, remote or hybrid in Ottawa, and I would relocate for the right one.</p>
+    <a class="mail" href="mailto:faranr45@gmail.com">faranr45@gmail.com</a>
+    <div class="reach">
+      <a href="https://www.linkedin.com/in/faran-rizvi">LinkedIn</a>
+      <a href="https://github.com/faranrizvi">GitHub</a>
+    </div>
+    <p class="fine">The striped bar near the top of each page is a 5G slot pattern: three slots down, one to switch over, one up.</p>
+  </div>
+</footer>
+</body>
+</html>
