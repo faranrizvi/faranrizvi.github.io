@@ -64,7 +64,7 @@ p + p { margin-top: 1em; }
 .top li a { display: inline-block; padding-block: .4rem; text-decoration: none; font-size: 1rem; }
 .top li a:hover, .top .name:hover { text-decoration: underline; }
 
-.open { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 25vw, 19rem); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; padding-block: clamp(2rem, 5vw, 4rem) clamp(2.25rem, 4vw, 3.25rem); }
+.open { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 25vw, 19rem); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(2.25rem, 4vw, 3.25rem); }
 .open .lede { margin-top: 1.5rem; font-size: 1.2rem; line-height: 1.5; color: #e3e8ff; max-width: 52ch; }
 .reach { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; margin-top: 1.5rem; }
 .reach a { display: inline-block; padding-block: .35rem; font-weight: 600; }
@@ -143,7 +143,7 @@ main > section:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .awards h3 { margin-bottom: .3rem; }
 .awards li + li { border-top: 1px solid var(--line); padding-top: 1.6rem; }
 .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
-.photo.tall { aspect-ratio: 4 / 5; }
+.face { width: 100%; max-width: 15rem; aspect-ratio: 1; border-radius: 50%; justify-self: end; }
 .photo.full { aspect-ratio: 4 / 3; }
 
 #about h2 { margin-bottom: 1.25rem; }
@@ -183,12 +183,13 @@ footer .wrap { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
 footer a { color: #fff; }
 footer .mail { display: inline-block; margin-top: 1.25rem; font-size: clamp(1.35rem, .8rem + 2.6vw, 2.4rem); font-weight: 700; font-stretch: 108%; letter-spacing: -.01em; }
 footer p { color: #e3e8ff; margin-top: .75rem; }
+footer .move { margin-top: 1rem; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.4rem); font-weight: 700; font-stretch: 108%; line-height: 1.15; color: var(--yellow); }
 footer .fine { margin-top: 2.5rem; font-size: .95rem; }
 
 @media (max-width: 760px) {
   body { font-size: 1.0625rem; }
   .open { grid-template-columns: 1fr; }
-  .open .photo { width: min(62vw, 15rem); }
+  .open .face { width: 11rem; justify-self: start; order: -1; }
   .project, .pair, .duo, .skills { grid-template-columns: minmax(0, 1fr); }
   .awards { margin-top: 1rem; padding-left: 0; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
